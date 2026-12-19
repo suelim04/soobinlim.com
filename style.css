@@ -90,7 +90,7 @@ details.proj[open ] .proj-title{color:var(--accent-dark)}
 /* notes */
 .note{padding:28px 0;border-bottom:1px solid var(--line)}
 .note:first-of-type{margin-top:36px;border-top:1px solid var(--line-dark)}
-.note p{font-size:16px;color:var(--body);margin-bottom:0}
+.note p{font-size:14.5px;line-height:1.6;color:var(--body);margin-bottom:0}
 .note h3 a{text-decoration:none}
 .note h3 a:hover{color:var(--accent-dark);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .note .more{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:13px;text-decoration:none}
@@ -101,14 +101,19 @@ details.proj[open ] .proj-title{color:var(--accent-dark)}
 .post-meta a{color:var(--muted);text-decoration:none}
 .post-meta a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .post h1{margin-bottom:36px}
-.post p{font-size:17px;line-height:1.72;max-width:36em;margin-bottom:20px}
+.post p{font-size:16px;line-height:1.72;max-width:36rem;margin-bottom:20px}
 .post figure{margin:0}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 40px}
-.post figure.fig{margin:36px 0 40px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* photos & video: never wider than the text (36rem), a bit narrower than it, centered under the text */
+.post .figs,.post figure.fig{--w:33rem;width:min(100%,var(--w));
+  margin:36px 0 40px calc((min(100%,36rem) - min(100%,var(--w))) / 2)}
 .post figure img,.post figure video{display:block;width:100%;height:auto;border-radius:2px;background:var(--wash)}
 .post figure iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:2px;background:var(--wash)}
 .figs img{aspect-ratio:4/5;object-fit:cover}
 .figs.three{grid-template-columns:repeat(3,1fr)}
+.post figure img.crop-43{aspect-ratio:4/3;object-fit:cover}
+.post figure.fig.small{--w:25rem;margin-top:44px;margin-bottom:48px}
+.post figure.fig.small figcaption{text-align:center;margin-top:10px;text-wrap:balance}
 /* parents: wide father + tall mother, columns sized by aspect ratio so both show uncropped at equal height */
 .figs.parents{grid-template-columns:1.5056fr .75fr}
 .figs.parents img{aspect-ratio:auto}
@@ -134,16 +139,29 @@ footer.site a{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-d
 footer.site a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
+/* home: big name with a CV button on the right */
+.name-row{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:0 0 24px}
+.name-row h1{margin:0}
+.cv-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-weight:550;font-size:30px;line-height:1;letter-spacing:-.01em;font-variation-settings:"opsz" 60;color:var(--ink);text-decoration:none}
+.cv-label{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.cv-arrow{width:.74em;height:.74em;flex:none;position:relative;top:-.07em;transition:transform .18s ease}
+.cv-btn:hover{color:var(--accent-dark);text-decoration:none}
+.cv-btn:hover .cv-arrow{transform:translate(3px,-3px)}
+@media (min-width:621px){.cv-btn{margin-right:18px}}
+
 @media (max-width:620px){
   .wrap{padding:0 20px 64px}
   header.site{margin-bottom:48px;padding-top:24px}
   h1{font-size:42px;margin-bottom:20px}
+  .name-row{margin-bottom:20px}
+  .cv-btn{font-size:24px}
+  .cv-label{text-underline-offset:6px}
   .mission{font-size:17.5px}
   h2{margin-top:52px}
   .links{gap:20px}
   details.proj summary{flex-direction:column;gap:2px;padding-right:26px}
   .date{padding-top:0}
-  .post p{font-size:16.5px}
+  .post p{font-size:15.5px}
   .punnett{font-size:14px}
   .punnett th,.punnett td{padding:8px}
   .figs.three{grid-template-columns:1fr}
