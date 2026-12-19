@@ -91,6 +91,38 @@ details.proj[open ] .proj-title{color:var(--accent-dark)}
 .note{padding:28px 0;border-bottom:1px solid var(--line)}
 .note:first-of-type{margin-top:36px;border-top:1px solid var(--line-dark)}
 .note p{font-size:16px;color:var(--body);margin-bottom:0}
+.note h3 a{text-decoration:none}
+.note h3 a:hover{color:var(--accent-dark);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.note .more{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:13px;text-decoration:none}
+.note .more:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+
+/* single note (notes/*.html) */
+.post .post-meta{font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.post-meta a{color:var(--muted);text-decoration:none}
+.post-meta a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.post h1{margin-bottom:36px}
+.post p{font-size:17px;line-height:1.72;max-width:36em;margin-bottom:20px}
+.post figure{margin:0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0 40px}
+.post figure.fig{margin:36px 0 40px}
+.post figure img,.post figure video{display:block;width:100%;height:auto;border-radius:2px;background:var(--wash)}
+.post figure iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:2px;background:var(--wash)}
+.figs img{aspect-ratio:4/5;object-fit:cover}
+.figs.three{grid-template-columns:repeat(3,1fr)}
+/* parents: wide father + tall mother, columns sized by aspect ratio so both show uncropped at equal height */
+.figs.parents{grid-template-columns:1.5056fr .75fr}
+.figs.parents img{aspect-ratio:auto}
+.post figcaption{font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:8px}
+.punnett{border-collapse:collapse;width:100%;max-width:36em;margin:28px 0 20px;font-size:15px;line-height:1.45}
+.punnett caption{caption-side:bottom;text-align:left;padding-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.punnett th,.punnett td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.punnett th{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);background:var(--wash)}
+.punnett tbody th{white-space:nowrap}
+.geno{font-family:var(--mono);font-weight:500;color:var(--ink);margin-right:4px}
+.post .post-end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:none;
+  margin:48px 0 0;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px}
+.post-end a{text-decoration:none}
+.post-end a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
 
 /* footer */
 footer.site{
@@ -111,6 +143,13 @@ footer.site a:hover{color:var(--ink);text-decoration:underline;text-underline-of
   .links{gap:20px}
   details.proj summary{flex-direction:column;gap:2px;padding-right:26px}
   .date{padding-top:0}
+  .post p{font-size:16.5px}
+  .punnett{font-size:14px}
+  .punnett th,.punnett td{padding:8px}
+  .figs.three{grid-template-columns:1fr}
+}
+@media (max-width:460px){
+  .figs{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
